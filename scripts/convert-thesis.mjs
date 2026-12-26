@@ -32,7 +32,8 @@ const thesisOutline = [
     { slug: "modernvbert-appendix", source: "chapters/modernvbert_appendix.tex", number: "E", kind: "Appendix", navTitle: "ModernVBERT Appendix" },
     { slug: "conteb-appendix", source: "chapters/conteb_appendix.tex", number: "F", kind: "Appendix" },
     { slug: "croissant-appendix", source: "chapters/croissant_appendix.tex", number: "G", kind: "Appendix" },
-    { slug: "additional-appendix", source: "main.tex", number: "H", kind: "Appendix", title: "Additional Appendix", range: ["\\chapter{Additional Appendix}", "\\backmatter"] }
+    { slug: "additional-appendix", source: "main.tex", number: "H", kind: "Appendix", title: "Additional Appendix", range: ["\\chapter{Additional Appendix}", "\\include{chapters/resume_francais}"] },
+    { slug: "resume-francais", source: "chapters/resume_francais.tex", number: "I", kind: "Appendix", navTitle: "Résumé en français" }
   ] },
   { label: "Back matter", chapters: [
     { slug: "acknowledgments", source: "chapters/acknowledgments.tex", kind: "Back matter", title: "Acknowledgments", pdfOnly: true }
