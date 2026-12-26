@@ -75,7 +75,7 @@ function generateSiteMetadata() {
   const supervisionLine = frontmatter.match(/sous la direction de ([^\n]+)/)?.[1] || "";
   const supervisors = [...supervisionLine.matchAll(/\\textbf\{([^}]+)\}/g)].map((match) => cleanTex(match[1]));
   const juryBlock = frontmatter.match(/\\begin\{tabular\}[\s\S]*?\\end\{tabular\}/)?.[0] || "";
-  const jury = [...juryBlock.matchAll(/\\textbf\{([^}]+)\}\s*&\s*([^\\\n]+)/g)].map((match) => ({
+  const jury = [...juryBlock.matchAll(/\\textbf\{([^}]+)\}\s*&\s*((?:(?!\\\\)[^\n])+)/g)].map((match) => ({
     name: cleanTex(match[1]),
     role: cleanTex(match[2]).trim()
   }));
