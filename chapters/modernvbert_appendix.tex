@@ -1,4 +1,4 @@
-\chapter{ModernVBert Appendix}
+\chapter{ModernVBERT Appendix}
 
 
 % Appendix
@@ -8,7 +8,7 @@
 \label{appendix:implementation_details}
 \input{tables/implementation_details}
 % We list the details of each MetaEmbed variant in Table 4. We reserve 1% training data from each subset of MMEB-train as evaluation split and training was early stopped when evaluation loss stops dropping. All models are trained with gradient checkpointing (Chen et al., 2016) to reduce memory usage. Training was conducted using PyTorch (Paszke et al., 2019) 2.6.0+cu124 and FlashAttention 2.0 (Dao, 2024). For the 3B configuration, we adopt Distributed Data Parallel (Li et al., 2020) while for all other model sizes we use Fully Sharded Data Parallel (FSDP) (Zhao et al., 2023) v2. To prevent distributed hanging when training samples contain no images under FSDP, we pad those samples with a placeholder image to ensure the visual encoder is activated on each GPU.
-We list hyperparameters and resource details in \autoref{table:app_training_details} for the various training stages of our final models. We employ ZeRO stage 1 optimizer~\sidecite{rajbhandari2020zeromemoryoptimizationstraining} for our modality alignment runs. All ablation models are contrastively trained with gradient checkpointing~\sidecite{chen2016trainingdeepnetssublinear} to reduce memory usage. All training runs are performed with FlashAttention 2.0~\sidecite{dao2023flashattention2fasterattentionbetter}. For LoRA configurations, we consistently use a rank \texttt{r} of $32$, \texttt{lora\_alpha} of $32$, and a dropout of $0.1$. For the implementation, we start from m4\sidenote{SmolVLM trainer, \url{https://github.com/huggingface/smollm}} and ColPali\sidenote{\url{https://github.com/illuin-tech/colpali}} codebases for training, and use the MTEB\sidenote{\url{https://github.com/embeddings-benchmark/mteb}} repository for evaluation.\sidenote{\ghrepo}
+We list hyperparameters and resource details in \autoref{table:app_training_details} for the various training stages of our final models. We employ the ZeRO stage 1 optimizer~\sidecite{rajbhandari2020zeromemoryoptimizationstraining} for our modality alignment runs. All ablation models are contrastively trained with gradient checkpointing~\sidecite{chen2016trainingdeepnetssublinear} to reduce memory usage. All training runs are performed with FlashAttention 2.0~\sidecite{dao2023flashattention2fasterattentionbetter}. For LoRA configurations, we consistently use a rank \texttt{r} of $32$, \texttt{lora\_alpha} of $32$, and a dropout of $0.1$. For the implementation, we start from the m4\sidenote{SmolVLM trainer, \url{https://github.com/huggingface/smollm}} and ColPali\sidenote{\url{https://github.com/illuin-tech/colpali}} codebases for training, and use the MTEB\sidenote{\url{https://github.com/embeddings-benchmark/mteb}} repository for evaluation.\sidenote{\ghrepo}
 
 \subsection{Similarity Functions}
 \label{appendix:similarity_functions}
@@ -16,7 +16,7 @@ We list hyperparameters and resource details in \autoref{table:app_training_deta
 For single-vector models, we apply mean pooling for MLM-aligned encoders and end-of-sequence (EOS) pooling for CLM-based models and compute the cosine similarity of a query $q$ and a document $d$ as
 \begin{equation}
 \label{eq:cosine_sim}
-    \Phi_\mathrm{CosSim}(\mathbf{q},\mathbf{d}) = \exp(\cos(\mathbf{E}_q,\mathbf{E}_d)/\tau)
+    \Phi_\mathrm{CosSim}(\mathbf{q},\mathbf{d}) = \exp(\cos(\mathbf{E}_q,\mathbf{E}_d)/\tau).
 \end{equation}
 \noindent\textbf{Multi-Vector Similarity.}
 For multi-vector models, we adopt the standard late-interaction scoring function defined as:
@@ -33,19 +33,19 @@ where $\mathbf{E}_q^{(i)}$ and $\mathbf{E}_d^{(j)}$ denote token-level embedding
 \subsubsection{Modality Alignment Mixture}
 \label{appendix:alignment_mixture}
 
-For our modality alignment trainings, we rely on The Cauldron dataset \sidecite{laurencon_what_2024} and its Docmatix extension \sidecite{laurençon2024building}. \autoref{tab:mod_alignment_mix} provides further details on the constitution of this dataset.
+For our modality alignment training, we rely on The Cauldron dataset \sidecite{laurencon_what_2024} and its Docmatix extension \sidecite{laurençon2024building}. \autoref{tab:mod_alignment_mix} provides further details on the constitution of this dataset.
 \input{tables/alignment_mix}
 
 \subsubsection{\natcap{}}
 \label{appendix:natcap}
-To enrich our contrastive learning data mixture, we construct \natcap{} (Natural Captions), a large-scale dataset containing around 333000 contextualized image–caption pairs. This dataset is created by generating synthetic captions, along with cross-class and in-class discriminative tags, from existing image classification datasets (see Table~\ref{tab:natcap}). For this purpose, we leverage \texttt{Gemini-flash-2.5}\sidenote{\url{https://ai.google.dev/gemini-api/docs/models?hl=fr\#gemini-2.5-flash}} which produces captions conditioned on both the image content and the accompanying dataset metadata, as illustrated in Figure~\ref{fig:natcap_example}. We detail the prompt below.
+To enrich our contrastive learning data mixture, we construct \natcap{} (Natural Captions), a large-scale dataset containing around 333000 contextualized image–caption pairs. This dataset is created by generating synthetic captions, along with cross-class and in-class discriminative tags, from existing image classification datasets (see Table~\ref{tab:natcap}). For this purpose, we leverage \texttt{Gemini-flash-2.5}\sidenote{\url{https://ai.google.dev/gemini-api/docs/models?hl=fr\#gemini-2.5-flash}}, which produces captions conditioned on both the image content and the accompanying dataset metadata, as illustrated in Figure~\ref{fig:natcap_example}. We detail the prompt below.
 
 \input{tables/natcap}
 
 \begin{figure}[t]
     \centering    
     \includegraphics[width=0.95\textwidth]{images/modernvbert_figures/appendix/natcap_example.pdf}
-    \caption[NatCap example]{Example from the NatCap dataset}
+    \caption[NatCap example]{Example from the NatCap dataset.}
     \label{fig:natcap_example}
 \end{figure}
 
@@ -56,9 +56,9 @@ In this subsection, we describe the composition of our data mixes used in the co
 \input{tables/cl_mix}
 
 
-\section{Baselines Details}
+\section{Baseline Details}
 \label{appendix:baselines}
-In this section, we describe the models evaluated in as comparison to our document retriever model.
+In this section, we describe the models evaluated in comparison to our document retriever model.
 
 \noindent{\textbf{MoCa-3B}~\sidecite{chen2025mocamodalityawarecontinualpretraining}.} 
 A modality-aware continual pretraining model that transforms a causal vision-language model into a bidirectional multimodal embedding model, using interleaved image-text reconstruction and contrastive alignment to support cross-modal retrieval.
@@ -67,7 +67,7 @@ A modality-aware continual pretraining model that transforms a causal vision-lan
 A unified multimodal embedder built on Qwen2-VL~\sidecite{wang2024qwen2vlenhancingvisionlanguagemodels}, which produces shared embedding representations across text, image, and fused input modalities, enabling universal multimodal retrieval.
 
 \noindent{\textbf{VLM2Vec}~\sidecite{jiang2024vlm2vectrainingvisionlanguagemodels}.} 
-A method that trains a vision-language encoder by converting a VLM through extensive contrastive post-training. Flagship model is based on the model Phi-3.5~\sidecite{abdin_phi-3_2024}.
+A method that trains a vision-language encoder by converting a VLM through extensive contrastive post-training. The flagship model is based on Phi-3.5~\sidecite{abdin_phi-3_2024}.
 
 \noindent{\textbf{E5-V}~\sidecite{jiang2024e5vuniversalembeddingsmultimodal}.} 
 An adaptation of the E5 embedding approach to multimodal models: it trains only on text pairs yet bridges the modality gap to handle image inputs, reducing cost while achieving universal embeddings.
@@ -85,13 +85,13 @@ A multimodal embedding model combining visual and textual inputs with support fo
 An LI retriever that combines vision-language embeddings with a ColEmbed design, enabling high performance on visual document retrieval with structured patch matching and efficient similarity.
 
 \noindent{\textbf{Jina CLIP}~\sidecite{koukounas_jina_2024}.} 
-A smaller scale vision-language model using CLIP embeddings, applied to document retrieval tasks; although not LI, it offers a lightweight multimodal baseline.
+A smaller-scale vision-language model using CLIP embeddings, applied to document retrieval tasks; although not LI, it offers a lightweight multimodal baseline.
 
 \noindent{\textbf{BGE Visualized M3}~\sidecite{zhou2024vistavisualizedtextembedding}.} 
 A vision-enhanced version of BGE M3~\sidecite{chen_bge_2024} that supports visual inputs and extends embedding models into multimodal domains.
 
 \noindent{\textbf{SigLIP2-L-512/16}~\sidecite{tschannen2025siglip2multilingualvisionlanguage}.} 
-A multilingual vision-language bi-encoder model, which combines image and text modalities to yield unified embeddings across languages. This configuration handles images of 512x512 pixels and create subpatches of 16x16 pixels.
+A multilingual vision-language bi-encoder model, which combines image and text modalities to yield unified embeddings across languages. This configuration handles images of 512x512 pixels and creates subpatches of 16x16 pixels.
 
 \noindent{\textbf{ColFlor}~\sidecite{masrycolflor}.} 
 A lightweight OCR-free visual document retriever with only 174M parameters built over Florence-2 and DaViT, delivering strong performance near ColPali with much lower computational cost and much faster encoding.
@@ -125,23 +125,23 @@ We study whether the \textit{off-the-shelf} performance of the standalone vision
 \begin{figure}
     \centering
     \includegraphics[width=0.75\linewidth]{images/modernvbert_figures/vbert_style/objective_downstream__rebuttal.pdf}
-    \caption[Modality alignment impact]{\textbf{Impact of Modality Alignment objective on downstream tasks.} Early Fusion of vision and text models boosts document retrieval tasks regardless of the LM objective, but degrades natural image and classification tasks w.r.t. the standalone \textit{off-the-shelf} vision model SigLIP. Reported scores are aggregated MIEB scores (nDCG, Accuracy.)}
+    \caption[Modality alignment impact]{\textbf{Impact of Modality Alignment objective on downstream tasks.} Early Fusion of vision and text models boosts document retrieval tasks regardless of the LM objective, but degrades natural image and classification tasks w.r.t. the standalone \textit{off-the-shelf} vision model SigLIP. Reported scores are aggregated MIEB scores (nDCG, Accuracy).}
     \label{fig:objective_downstream_noft}
 \end{figure}
 
 \subsection{Scaling Dynamics of Attention Masks}
 \label{appendix:mlm_vs_clm_scaling}
-We study the different training dynamics of the different training objectives. We compare the \texttt{enc} (MLM) approach with a traditional \texttt{dec} (CLM) objective. Figure~\ref{fig:pt_scaling_clmvmlm} presents the performance of the two training objectives across a diverse set of tasks. While starting \texttt{dec} offers an advantage in low-data regimes, \texttt{enc} seems to catch up. In document retrieval tasks, it eventually surpasses \texttt{dec} and scales better.
+We study the different training dynamics of the different training objectives. We compare the \texttt{enc} (MLM) approach with a traditional \texttt{dec} (CLM) objective. Figure~\ref{fig:pt_scaling_clmvmlm} presents the performance of the two training objectives across a diverse set of tasks. While starting from \texttt{dec} offers an advantage in low-data regimes, \texttt{enc} seems to catch up. In document retrieval tasks, it eventually surpasses \texttt{dec} and scales better.
 \begin{figure}[ht]
     \centering
     \includegraphics[width=\linewidth]{images/modernvbert_figures/appendix/pt_scaling_with_clm_all.pdf}
-    \caption[Attention mask scaling impact]{\textbf{Attention masks impact on modality alignment phase scaling.} The dashed line marks the vision tower baseline. The orange curve shows the model initialized from a decoder LM with a \textit{CLM} objective, and the blue curve shows the model trained with an \textit{MLM} objective from an encoder LM. CLM performs better in low-data regimes, but MLM scales more effectively, surpassing CLM in document retrieval, while captioning and classification remain below the CLIP baseline.}
+    \caption[Attention mask scaling impact]{\textbf{Attention mask impact on modality alignment phase scaling.} The dashed line marks the vision tower baseline. The orange curve shows the model initialized from a decoder LM with a \textit{CLM} objective, and the blue curve shows the model trained with an \textit{MLM} objective from an encoder LM. CLM performs better in low-data regimes, but MLM scales more effectively, surpassing CLM in document retrieval, while captioning and classification remain below the CLIP baseline.}
     \label{fig:pt_scaling_clmvmlm}
 \end{figure}
 
 \subsection{Bridging the Gap with Longer Contrastive Training}
 \label{appendix:cl_scaling}
-We study the impact of additional in-distribution training pairs on embedding tasks by scaling the contrastive training stage. Starting from the final checkpoint of our encoder-based ablation model, we double the contrastive dataset size at each step and train until convergence\sidenote{To avoid overfitting, we set an early stopping on an eval set. We limit the number of step to one epoch on the full dataset.}. This setup tests whether scaling continues to improve performance. 
+We study the impact of additional in-distribution training pairs on embedding tasks by scaling the contrastive training stage. Starting from the final checkpoint of our encoder-based ablation model, we double the contrastive dataset size at each step and train until convergence\sidenote{To avoid overfitting, we use early stopping on an eval set. We limit the number of steps to one epoch on the full dataset.}. This setup tests whether scaling continues to improve performance. 
 Figure~\ref{fig:cl_scaling} shows the scaling behavior. Performance improves overall with more in-distribution data. The vision-tower baseline is quickly surpassed on visual document benchmarks, and scaling narrows the gap on other tasks\sidenote{Note that the models probably won't fully recover baseline vision-tower performance. This highlights the need to choose models according to use case (e.g., lightweight CLIP-like models for image classification).}. We note a plateau in captioning and classification, pointing to the need for more diverse data.
 
 \begin{figure*}[ht]
@@ -151,18 +151,18 @@ Figure~\ref{fig:cl_scaling} shows the scaling behavior. Performance improves ove
     \label{fig:cl_scaling}
 \end{figure*}
 
-\subsubsection{Optimal Text-To-Image Ratio for Document Retrieval}
+\subsubsection{Optimal Text-to-Image Ratio for Document Retrieval}
 \label{appendix:text_image_ratio}
-Our findings in subsection~\ref{sec:scaling=-cont} indicate that incorporating additional text-only pairs boosts document retrieval performance. While our initial experiment employed a 1:1 text-to-image ratio, we further investigate how varying this ratio impacts our broad set of tasks. We start from the best contrastive mix in Table~\ref{table:cl_mix_impact}, and vary the text-to-image ratio. As shown in Figure~\ref{fig:text_image_ratio}, increasing the number of text-only pairs \textit{for a fixed amount of image pairs} consistently enhances retrieval performance. However, for natural image classification tasks, adding more text does not appear to provide benefits.
+Our findings in Section~\ref{sec:scaling=-cont} indicate that incorporating additional text-only pairs boosts document retrieval performance. While our initial experiment employed a 1:1 text-to-image ratio, we further investigate how varying this ratio impacts our broad set of tasks. We start from the best contrastive mix in Table~\ref{table:cl_mix_impact}, and vary the text-to-image ratio. As shown in Figure~\ref{fig:text_image_ratio}, increasing the number of text-only pairs \textit{for a fixed amount of image pairs} consistently enhances retrieval performance. However, for natural image classification tasks, adding more text does not appear to provide benefits.
 
 \begin{figure}[ht]
     \centering
     \includegraphics[width=.95\linewidth]{images/modernvbert_figures/appendix/image_text_ratio.pdf}
-    \caption[Optimal text-to-image ratio]{\textbf{Optimal text-to-image ratio in contrastive training mix.} Increasing the ratio in retrieval tasks consistently improves the performances. }
+    \caption[Optimal text-to-image ratio]{\textbf{Optimal text-to-image ratio in contrastive training mix.} Increasing the ratio in retrieval tasks consistently improves performance. }
     \label{fig:text_image_ratio}
 \end{figure}
 
-\subsection{Late Interaction for Non-Documental Retrieval}
+\subsection{Late Interaction for Non-Document Retrieval}
 
 \begin{table*}[ht]
   \centering
@@ -198,16 +198,16 @@ Our findings in subsection~\ref{sec:scaling=-cont} indicate that incorporating a
     \bottomrule
   \end{tabular}%
   }
-  \caption[Generalist retrieval performance]{\textbf{Generalist retrieval performances.} Late interaction benefits extend to non-documental retrieval tasks. Our multi-vector model increases its single-vector counterpart across all tasks, surpassing larger VLM-based retrievers. }
+  \caption[Generalist retrieval performance]{\textbf{Generalist retrieval performance.} Late interaction benefits extend to non-document retrieval tasks. Our multi-vector model improves upon its single-vector counterpart across all tasks, surpassing larger VLM-based retrievers. }
   \label{tab:results_generalist}
 \end{table*}
 
-We want to study if the multi-vector gains transfer to non-documental retrieval. To do so, we contrastively post-train our base model on our generalist post-training mix presented in Table~\ref{tab:cl_mix}.
-The late interaction generalist exhibits superior performance in retrieval setting, improving its single-vector performance by +20.2\% (11.5 points), matching the performance of substantially larger VLM-based retrievers like E5-V (8.3B parameters, 67.5 points) and surpassing dual encoders like SigLIP (882M parameters, 56.7 points). This matches the capabilities observed in Section~\ref{sec:ablation_tasks} for documental settings for models with native bidirectional attention, extending it to natural image tasks. This result extends the prevailing understanding from the document retrieval community, where the superiority of late-interaction is well-documented (\cite{khattab2020colbert}, \cite{GTE-ModernColBERT}, \cite{faysse2025colpaliefficientdocumentretrieval}). While this performance gap is widely accepted for document retrieval, its applicability to caption matching tasks has not really been addressed. Our findings provide strong evidence that the fine-grained matching capabilities of late-interaction models are a key driver of performance in this domain too.
+We want to study if the multi-vector gains transfer to non-document retrieval. To do so, we contrastively post-train our base model on our generalist post-training mix presented in Table~\ref{tab:cl_mix}.
+The late interaction generalist exhibits superior performance in retrieval settings, improving its single-vector performance by +20.2\% (11.5 points), matching the performance of substantially larger VLM-based retrievers like E5-V (8.3B parameters, 67.5 points) and surpassing dual encoders like SigLIP (882M parameters, 56.7 points). This matches the capabilities observed in Section~\ref{sec:ablation_tasks} for document settings for models with native bidirectional attention, extending them to natural image tasks. This result extends the prevailing understanding from the document retrieval community, where the superiority of late interaction is well documented~\sidecite{khattab2020colbert, GTE-ModernColBERT, faysse2025colpaliefficientdocumentretrieval}. While this performance gap is widely accepted for document retrieval, its applicability to caption matching tasks has not really been addressed. Our findings provide strong evidence that the fine-grained matching capabilities of late-interaction models are a key driver of performance in this domain too.
 
 
 \subsubsection{Model Merging}\label{appendix:model_merging}
-Our contrastive learning stage provides direct performance trade-offs on different tasks. Following recent trends, we evaluate how model merging techniques help mitigate performance degradation on specific tasks, while maintaining the performance enabled by the contrastive training \sidecite{sung2023empiricalstudymultimodalmodelmerging, dziadzio2024mergemultimodalmodelstime, li2024improvinggeneraltextembedding_merging, zhang2025qwen3embeddingadvancingtext}. We merge our ablation model after modality alignment with the checkpoint after the full contrastive learning with two methods: SLERP \sidecite{ilharco2022patchingopenvocabularymodelsinterpolating} and average merging \sidecite{slerp_original}. For SLERP, we compare three values for the $\lambda$ coefficient ($0.25$, $0.5$, $0.75$). \autoref{fig:model_merging_results} displays the trends with the best method (SLERP, $\lambda = 0.75$). As we can see, the merged model mitigates the performance drop in Image/Caption Retrieval tasks, while maintaining significant gains on Image Classification tasks. However, merging strongly degrades performance on Document Retrieval, showing that benefits of merging embedding models are task-dependent.
+Our contrastive learning stage provides direct performance trade-offs on different tasks. Following recent trends, we evaluate how model merging techniques help mitigate performance degradation on specific tasks, while maintaining the performance enabled by the contrastive training \sidecite{sung2023empiricalstudymultimodalmodelmerging, dziadzio2024mergemultimodalmodelstime, li2024improvinggeneraltextembedding_merging, zhang2025qwen3embeddingadvancingtext}. We merge our ablation model after modality alignment with the checkpoint after the full contrastive learning with two methods: SLERP \sidecite{slerp_original} and average merging \sidecite{ilharco2022patchingopenvocabularymodelsinterpolating}. For SLERP, we compare three values for the $\lambda$ coefficient ($0.25$, $0.5$, $0.75$). \autoref{fig:model_merging_results} displays the trends with the best method (SLERP, $\lambda = 0.75$). As we can see, the merged model mitigates the performance drop in Image/Caption Retrieval tasks, while maintaining significant gains on Image Classification tasks. However, merging strongly degrades performance on Document Retrieval, showing that benefits of merging embedding models are task-dependent.
 
 \begin{figure}[ht]
     \centering
@@ -220,9 +220,9 @@ Our contrastive learning stage provides direct performance trade-offs on differe
 % Another finding of our work is that late-interaction models substantially improves over an equivalent dense encoder on caption-to-image retrieval. This result extends the prevailing understanding from the document retrieval community, where the superiority of late-interaction is well-documented (\cite{khattab2020colbert}, \cite{GTE-ModernColBERT}, \cite{faysse2025colpaliefficientdocumentretrieval}). While this performance gap is widely accepted for document retrieval, its applicability to caption matching tasks has not really been addressed. Our findings provide strong evidence that the fine-grained matching capabilities of late-interaction models are a key driver of performance in this domain too.
 
 
-\subsubsection{Curriculum For Document Retriever Contrastive Post-Training}
+\subsubsection{Curriculum for Document Retriever Contrastive Post-Training}
 
-\begin{table}{t}
+\begin{table}[t]
 % \vspace{-10pt}
 \centering
 \renewcommand{\arraystretch}{1.2}
@@ -240,7 +240,7 @@ Our contrastive learning stage provides direct performance trade-offs on differe
     \bottomrule
   \end{tabular}
 }
-\caption[\flagship{} curriculum performance]{\textbf{Performance of \flagship{} Document Specialisation Curriculums.} This table presents the performance of various contrastive training curriculums starting from \flagship{}-base, on the \textsc{ViDoRe}(v1) and \textsc{ViDoRe}(v2) benchmarks. The generalist contrastive learning mix used in the last two models is detailed in Table~\ref{tab:cl_mix}. We see that a preliminary stage of generalist contrastive learning harms the final document retrieval performance, regardless of whether a multi-vector approach is used.}
+\caption[\flagship{} curriculum performance]{\textbf{Performance of \flagship{} Document Specialization Curriculums.} This table presents the performance of various contrastive training curriculums starting from \flagship{}-base, on the \textsc{ViDoRe}(v1) and \textsc{ViDoRe}(v2) benchmarks. The generalist contrastive learning mix used in the last two models is detailed in Table~\ref{tab:cl_mix}. We see that a preliminary stage of generalist contrastive learning harms the final document retrieval performance, regardless of whether a multi-vector approach is used.}
 \label{appendix:flagship_ablations}
 \end{table}
 
@@ -269,27 +269,27 @@ We conduct an ablation study to determine the optimal contrastive training curri
   Jina ColBERT v2 & 137 & 0.642 \\
   bge-m3 (Late Interaction) & 567 & 0.606 \\
   ColBERT v2 & 110 & 0.593 \\
-  Colqwen2-v1.0 & 1580* & 0.593\\
+  ColQwen2-v1.0 & 1580* & 0.593\\
   \colflagship{} & 150* & 0.589 \\
-  Colqwen2.5-v0.2 & 3145* & 0.589\\
+  ColQwen2.5-v0.2 & 3145* & 0.589\\
   \bottomrule
 \end{tabular}
-\caption[NanoBEIR performance]{Average NDCG@5 of \colflagship{} on NanoBEIR, a text retrieval benchmark with multiple sub domains. *For multimodal models, we only consider parameters of the text encoder}
+\caption[NanoBEIR performance]{Average NDCG@5 of \colflagship{} on NanoBEIR, a text retrieval benchmark with multiple subdomains. *For multimodal models, we only consider parameters of the text encoder.}
 \label{appendix:text_perf}
 \end{table}
 
-The results in Table \ref{appendix:text_perf} detail the performance of \colflagship{} and other baselines on the NanoBEIR text retrieval benchmark. It achieves an average NDCG@5 score competitive with single and multi vector models specialized for text, even without explicit optimization for this modality. This performance is encouraging and indicates a promising direction for training a unified model for both text and image retrieval.
+The results in Table \ref{appendix:text_perf} detail the performance of \colflagship{} and other baselines on the NanoBEIR text retrieval benchmark. It achieves an average NDCG@5 score competitive with single- and multi-vector models specialized for text, even without explicit optimization for this modality. This performance is encouraging and indicates a promising direction for training a unified model for both text and image retrieval.
 
 \subsection{Model Latency}
 
 \subsubsection{Image Resolution Tradeoffs}
 \label{appendix:visual_tokens}
 
-Figure~\ref{fig:tokens_shuffling_tradeoff} presents the pixel shuffling trade-off. Processing larger images creates more visual tokens, leading to very long sequences (around $17'500$ tokens for a 2048x2048 px image with no pixel shuffling). Pixel shuffling allow to compress these sequence by concatenating the embeddings of spatially close patches. This diminishes the number of tokens for longer visual token embeddings. Table~\ref{tab:image_resolution_latency} presents the latency to process one image of various resolutions on one L4 GPU and CPU.
+Figure~\ref{fig:tokens_shuffling_tradeoff} presents the pixel shuffling trade-off. Processing larger images creates more visual tokens, leading to very long sequences (around 17,500 tokens for a 2048x2048 px image with no pixel shuffling). Pixel shuffling allows compressing these sequences by concatenating the embeddings of spatially close patches. This diminishes the number of tokens for longer visual token embeddings. Table~\ref{tab:image_resolution_latency} presents the latency to process one image of various resolutions on one L4 GPU and CPU.
 
 \begin{figure}[ht] 
 \centering \includegraphics[width=0.6\linewidth]{images/modernvbert_figures/visual_tokens_hidden_size_vs_shuffling_ratio.pdf} 
-\caption[Image processing parameters impact]{\textbf{Image processing parameters impact on visual tokens.} Here we assume a square image for simplicity. Scaling the image size introduces naturally more tokens, but having a large enough pixel shuffling ratio ($r\geq4$) allows to counterbalance by concatenating spatially close patch representations.} \label{fig:tokens_shuffling_tradeoff} \end{figure}
+\caption[Image processing parameters impact]{\textbf{Image processing parameter impact on visual tokens.} Here we assume a square image for simplicity. Scaling the image size naturally introduces more tokens, but having a large enough pixel shuffling ratio ($r\geq4$) allows counterbalancing this by concatenating spatially close patch representations.} \label{fig:tokens_shuffling_tradeoff} \end{figure}
 
 \begin{table}[ht]
     \centering
@@ -307,14 +307,14 @@ Figure~\ref{fig:tokens_shuffling_tradeoff} presents the pixel shuffling trade-of
     \bottomrule
     \end{tabular}%
     }
-    \caption[\flagship{} image processing latency]{\textbf{\flagship{} image processing latency}. Computing the average time to process a single image on GPU and CPU. The average is computed on 100 images. The values represent the mean latency in milliseconds, with the standard deviation included in parenthesis.}
+    \caption[\flagship{} image processing latency]{\textbf{\flagship{} image processing latency.} Computing the average time to process a single image on GPU and CPU. The average is computed on 100 images. The values represent the mean latency in milliseconds, with the standard deviation included in parentheses.}
     \label{tab:image_resolution_latency}
 \end{table}
 
 \subsubsection{Online Query Encoding Latency}
 \label{appendix:gpu_latency}
-We evaluate the query embedding speed of our model on GPU. We use a single Nvidia H100 with 80GB of VRAM. As for Section~\ref{sec:results}, latencies are computed in batch size 1 to simulate online situations, and are averaged over all NanoBEIR queries. Only the text parameters are loaded and run, to minimize memory usage. Parameters are cast to bfloat16 and Flash Attention 2 is used. The resulting speeds are often much faster than those obtained by running inference through each model's reference implementation. Results are shown in Table~\ref{table:pu_latency}). Interestingly in this setup where memory is not a bottleneck, model depth seems to be a large performance driver, sometimes more the parameter count.
-We finally evaluate batched GPU throughput. We use batches of size 512 by default and iteratively half it when memory is insufficient. We observe that \flagship{} based models are extremely fast and can process 5000 queries per second. In the table, the reported figures correspond to the inverted throughput (latency per batch divided by the number of queries per batch). These speed and throughput gains are made possible due to a combination of size, and efficient hardware-informed design as well as the support of flash attention and sequence packing other models of the size often lack \sidecite{modernbert}.
+We evaluate the query embedding speed of our model on GPU. We use a single Nvidia H100 with 80GB of VRAM. As in Section~\ref{sec:results}, latencies are computed in batch size 1 to simulate online situations, and are averaged over all NanoBEIR queries. Only the text parameters are loaded and run, to minimize memory usage. Parameters are cast to bfloat16 and Flash Attention 2 is used. The resulting speeds are often much faster than those obtained by running inference through each model's reference implementation. Results are shown in Table~\ref{table:pu_latency}. Interestingly, in this setup where memory is not a bottleneck, model depth seems to be a large performance driver, sometimes more than the parameter count.
+We finally evaluate batched GPU throughput. We use batches of size 512 by default and iteratively halve them when memory is insufficient. We observe that \flagship{}-based models are extremely fast and can process 5000 queries per second. In the table, the reported figures correspond to the inverted throughput (latency per batch divided by the number of queries per batch). These speed and throughput gains are made possible due to a combination of size and efficient hardware-informed design, as well as the support of flash attention and sequence packing that other models of this size often lack \sidecite{modernbert}.
 
 
 

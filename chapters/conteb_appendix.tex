@@ -17,7 +17,7 @@
 
 \section*{Acknowledgements}
 
-This work is partially supported by Illuin Technology, and by a grant from ANRT France. This work was performed using HPC resources from IDRIS through Grant AD011016393 and AD011015443 .
+This work is partially supported by Illuin Technology, and by a grant from ANRT France. This work was performed using HPC resources from IDRIS through Grants AD011016393 and AD011015443.
 
 Antoine Bosselut gratefully acknowledges the support of the Swiss National Science Foundation (No. 215390), Innosuisse (PFFS-21-29), the EPFL Center for Imaging, Sony Group Corporation, and a Meta LLM Evaluation Research Grant.
 % We extend our warm thanks to Jonathan Dong, Caio Corro, Victor Pellegrain and Ender Konukoglu for their valuable feedback on the paper.
@@ -34,17 +34,17 @@ Antoine Bosselut gratefully acknowledges the support of the Swiss National Scien
 
 
 
-This appendix describes the data generation process employed in this project. The methodology varies based on the dataset source, but generally, long documents are segmented into smaller chunks. If preexisting queries are available, they are mapped to relevant chunks using either provided answer spans (e.g., SQuAD) or tagged using GPT-4o. In cases where queries are unavailable, a large language model (LLM) generates them before associating them with the relevant text segments. This approach, illustrated in \ref{fig:benchmark_creation}, is systematically applied across multiple datasets.
+This appendix describes the data generation process employed in this project. The methodology varies based on the dataset source, but generally, long documents are segmented into smaller chunks. If preexisting queries are available, they are either mapped to relevant chunks using provided answer spans (e.g., SQuAD) or tagged using GPT-4o. In cases where queries are unavailable, a large language model (LLM) generates them before associating them with the relevant text segments. This approach, illustrated in \autoref{fig:benchmark_creation}, is systematically applied across multiple datasets.
 
 
 \subsection{Wiki-based Datasets} \label{app:wiki-based}
 
-\emph{Football} and Geography are our two wiki-based datasets, focusing on the Sports and Geography domains.
+\emph{Football} and \emph{Geography} are our two wiki-based datasets, focusing on the Sports and Geography domains.
 
-\noindent\textbf{Wikipedia Data Extraction}
-The pipeline first retrieves Wikipedia summaries for a given person using the \texttt{wikipediaapi} library. The extracted summary is then split into paragraphs.
+\noindent\textbf{Wikipedia Data Extraction.}
+The pipeline first retrieves the Wikipedia summary for a given person using the \texttt{wikipediaapi} library. The extracted summary is then split into paragraphs.
 
-\noindent\textbf{Text Rephrasing}
+\noindent\textbf{Text Rephrasing.}
 Each paragraph from the Wikipedia summary undergoes a rephrasing process to remove direct mentions of the person’s name while maintaining the original context. The rephrased text replaces names with pronouns such as ‘he’ or ‘she’. This transformation is performed using the GPT-4o model via the following prompt:
 
 \begin{quote}
@@ -56,7 +56,7 @@ Can you rephrase the following paragraph to remove all mention of the name of th
 }
 \end{quote}
 
-\noindent\textbf{Question Generation}
+\noindent\textbf{Question Generation.}
 For each paragraph in the summary, the model generates three questions related to the person. The questions explicitly mention the person's name but do not include other named entities such as dates or proper nouns. The generation follows this structured prompt:
 
 \begin{quote}
@@ -74,11 +74,11 @@ Using specifically the following paragraph, can you ask 3 questions related to t
 
 \subsection{NarrativeQA, COVID-QA, MLDR}
 
-\textit{NarrativeQA} (literature), \textit{MLDR} (encyclopedic) and \textit{Covid-QA} (medical) consist of long documents, associated to existing sets of question-answer pairs. 
+\textit{NarrativeQA} (literature), \textit{MLDR} (encyclopedic) and \textit{Covid-QA} (medical) consist of long documents, associated with existing sets of question-answer pairs. 
 
-We chunk these documents, and use GPT-4o to annotate which chunk, among the gold document, best contains information needed to answer the query. Since chunking is done \textit{a posteriori} without considering the questions, chunks are not always self-contained and eliciting document-wide context can help build meaningful representations. 
+We chunk these documents, and use GPT-4o to annotate which chunk, within the gold document, best contains information needed to answer the query. Since chunking is done \textit{a posteriori} without considering the questions, chunks are not always self-contained and eliciting document-wide context can help build meaningful representations. 
 
-\textbf{Synthetic Query Generation:} To extend MLDR for our training dataset, OpenAI's GPT-4o model is prompted to generate 20-50 realistic queries per document, ensuring that each query aligns with the content of at least one chunk. This is on top of the queries that are already incuded in the dataset. Synthetic queries are included only in our training dataset.
+\textbf{Synthetic Query Generation:} To extend MLDR for our training dataset, OpenAI's GPT-4o model is prompted to generate 20--50 realistic queries per document, ensuring that each query aligns with the content of at least one chunk. This is on top of the queries that are already included in the dataset. Synthetic queries are included only in our training dataset.
 
 
 \subsection{Insurance} 
@@ -86,11 +86,11 @@ We chunk these documents, and use GPT-4o to annotate which chunk, among the gold
 
 \subsection{SQuAD}
 
-\textit{SQuAD} is an extractive QA dataset with questions associated to passages and annotated answer spans, that allow us to chunk individual passages into shorter sequences while preserving the original annotation.
+\textit{SQuAD} is an extractive QA dataset with questions associated with passages and annotated answer spans, which allow us to chunk individual passages into shorter sequences while preserving the original annotation.
 
 \subsection{ESG Reports}
 
-\textit{ESG Reports} contains long documents from the fast-food industry, with manually annotated query-page pairs from the \textsc{ViDoRe} Benchmark v2 \sidecite{macé2025vidorebenchmarkv2raising}, originally thought for visual retrieving\footnote{\url{https://huggingface.co/datasets/vidore/restaurant_esg_reports_beir}}. We convert all documents to text, chunk them, and re-annotate the resulting passages by hand, filtering out queries that relied solely on visual aspects (e.g., tables, graphs).
+\textit{ESG Reports} contains long documents from the fast-food industry, with manually annotated query-page pairs from the \textsc{ViDoRe} Benchmark v2 \sidecite{macé2025vidorebenchmarkv2raising}, originally designed for visual retrieval\footnote{\url{https://huggingface.co/datasets/vidore/restaurant_esg_reports_beir}}. We convert all documents to text, chunk them, and re-annotate the resulting passages by hand, filtering out queries that relied solely on visual aspects (e.g., tables, graphs).
 
 
 % \begin{table*}[h]
@@ -145,7 +145,7 @@ We chunk these documents, and use GPT-4o to annotate which chunk, among the gold
     \end{tabular}
     }
     
-    \caption[Training dataset statistics]{Training Dataset Statistics} 
+    \caption[Training dataset statistics]{Training dataset statistics.} 
     \label{table:training-data}
 \end{table}
 
@@ -168,14 +168,14 @@ We chunk these documents, and use GPT-4o to annotate which chunk, among the gold
 
 \section{Implementation Details}
 
-\subsection{Sequence prefixes}
+\subsection{Sequence Prefixes}
 
 ModernBERT-based models are trained with query and document prefixes. We apply the same approach in our training and inference frameworks. After several tests, we opt for using a single document prefix for the Late Chunking sequence, instead of adding a document prefix at the beginning of each chunk inside the same sequence. We separate chunks with [SEP] tokens to let the model understand the concept of chunks during its token embedding computation.
 
 
 \subsection{Late Interaction Models}
 
-We leverage the \texttt{pylate} \sidecite{PyLate} library for the Late Interaction implementation. For training LI models with InSeNT, we adapt the LI mechanisms to incorporate it with Late Chunking in our own codebase. In particular, we do not use token skiplists at inference time, and use a single document prefix for the whole document sequence.
+We leverage the \texttt{pylate} \sidecite{PyLate} library for the Late Interaction implementation. For training LI models with InSeNT, we adapt the LI mechanisms to incorporate them with Late Chunking in our own codebase. In particular, we do not use token skiplists at inference time, and use a single document prefix for the whole document sequence.
 
 \section{Additional Results}
 \label{app:res}
@@ -236,6 +236,6 @@ We show the results of the different values for $\lambda_{seq}$ on all our evalu
 
 ModernBERT was trained on documents of up to 8192 tokens \sidecite{modernbert}. Its Late Interaction counterpart, GTE-ModernColBERT, was exclusively fine-tuned on documents of no more than 300 tokens. However, its generalization capabilities to longer documents have been shown by its developers \sidecite{GTE-ModernColBERT}, hinting at the fact that further research along those lines could be tried for both the bi-encoder and the LI variants.
 
-Based on these results, we tried two approaches to handle documents longer than 8192 tokens with ModernBERT (necessary for the ESG reports dataset): computing Late Chunking with a context of max. 8192 tokens in an sliding window fashion (computing chunk embeddings in several forward passes of 8192 tokens, with 10 overlapping chunks between the various windows), and naively feeding the complete documents to the embedder. 
+Based on these results, we tried two approaches to handle documents longer than 8192 tokens with ModernBERT (necessary for the ESG reports dataset): computing Late Chunking with a context of max. 8192 tokens in a sliding window fashion (computing chunk embeddings in several forward passes of 8192 tokens, with 10 overlapping chunks between the various windows), and naively feeding the complete documents to the embedder. 
 
-To our surprise, the latter worked better by a large margin (43.1 on ESG as reported in \ref{table:conteb:results}, vs 25.4 for the sliding window approach), so we reported the results of this approach. Further studies could be led to better understand the dynamics underlying this extension.
+To our surprise, the latter worked better by a large margin (43.1 on ESG as reported in \autoref{table:conteb:results}, vs. 25.4 for the sliding window approach), so we reported the results of this approach. Further studies could be conducted to better understand the dynamics underlying this extension.

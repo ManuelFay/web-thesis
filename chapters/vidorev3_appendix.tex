@@ -1,5 +1,5 @@
 \setchapterpreamble[u]{}
-\chapter{\textsc{ViDoRe} v3 Appendix}
+\chapter{\textsc{ViDoRe} V3 Appendix}
 
 
 \section{Dataset examples}
@@ -25,14 +25,14 @@ Query type distributions by generation method (Figure~\ref{vidorev3:fig:query ty
 
 \section{Annotator pool and training details}
 \label{vidorev3:appendix: annotator pool}
-\paragraph{Annotator Pool and Selection.} Annotation was conducted by a curated pool of 76 annotators who were selected based on having: (1) a bachelor's degree or higher in the relevant domain, (2) professional experience in the domain, (3) native-level language proficiency as required by task, and (4) prior experience with RAG, retrieval, or VQA annotation projects. Quality control was performed by 13 senior annotators with enhanced domain knowledge and extensive annotation experience, with project oversight provided by data leads with multiple years of experience in human data generation.
+\paragraph{Annotator Pool and Selection} Annotation was conducted by a curated pool of 76 annotators who were selected based on having: (1) a bachelor's degree or higher in the relevant domain, (2) professional experience in the domain, (3) native-level language proficiency as required by the task, and (4) prior experience with RAG, retrieval, or VQA annotation projects. Quality control was performed by 13 senior annotators with enhanced domain knowledge and extensive annotation experience, with project oversight provided by data leads with multiple years of experience in human data generation.
 
-\paragraph{Training and Pilot Phase.} The annotation process began with a comprehensive onboarding phase where annotators received task-specific training using gold-standard examples. For each domain, a pilot of several hundred tasks was conducted with 100\% quality control coverage and multiple annotators per task. During this phase, data leads and the research team continuously evaluated annotations, provided clarifications, and refined guidelines. Inter-annotator agreement and time-per-task baselines were calculated to establish ongoing evaluation benchmarks. The pilot concluded upon validation of both data quality and guideline effectiveness.
+\paragraph{Training and Pilot Phase} The annotation process began with a comprehensive onboarding phase where annotators received task-specific training using gold-standard examples. For each domain, a pilot of several hundred tasks was conducted with 100\% quality control coverage and multiple annotators per task. During this phase, data leads and the research team continuously evaluated annotations, provided clarifications, and refined guidelines. Inter-annotator agreement and time-per-task baselines were calculated to establish ongoing evaluation benchmarks. The pilot concluded upon validation of both data quality and guideline effectiveness.
 
 \section{Supplementary agreement metrics}
 \label{vidorev3:appendix: relevance agreement}
 
-Pages were pre-filtered by a VLM before human annotation; as most pages shown to annotators were likely relevant, this created a skewed class distribution. This prevalence imbalance causes traditional chance-corrected metrics like Krippendorff's Alpha to appear paradoxically low even when annotators genuinely agree, as inflated expected chance agreement penalizes the score. To address this, we report 2 complementary metrics: Krippendorff's Alpha (ordinal) as the standard measure and Gwet's AC2 which remains stable under prevalence skew. Overall, annotators achieved $\alpha = 0.469$, AC2 $= 0.760$. The divergence between Alpha and AC2/Weighted Agreement is expected given the pre-filtered data and confirms substantial agreement despite the skewed distribution.
+Pages were pre-filtered by a VLM before human annotation; as most pages shown to annotators were likely relevant, this created a skewed class distribution. This prevalence imbalance causes traditional chance-corrected metrics like Krippendorff's Alpha to appear paradoxically low even when annotators genuinely agree, as inflated expected chance agreement penalizes the score. To address this, we report 2 complementary metrics: Krippendorff's Alpha (ordinal) as the standard measure and Gwet's AC2, which remains stable under prevalence skew. Overall, annotators achieved $\alpha = 0.469$ and AC2 $= 0.760$. The divergence between Alpha and AC2 is expected given the pre-filtered data and confirms substantial agreement despite the skewed distribution.
 
 \section{Supplementary retrieval details}
 \label{vidorev3:appendix:supp retrieval}
@@ -54,7 +54,7 @@ Tables~\ref{vidorev3:tab: english-only retrieval} and \ref{vidorev3:tab: french-
 \multicolumn{3}{c}{\textit{\textbf{Query Types}}} \\ \midrule
 \textbf{Open-ended} & Seeks explanatory or descriptive information that requires synthesis. & What drives the rise in women's workforce involvement in EU nations? \\
 \textbf{Extractive} & Requires the retrieval of a specific piece of information. & Bank of America preferred stock MM dividend rate \\
-\textbf{Compare Contrast} & Mandates a comparison between multiple entities or data points. & Explain the factors contributing to the reduction in R2R rates for ANDAs. \\
+\textbf{Compare-contrast} & Mandates a comparison between multiple entities or data points. & Explain the factors contributing to the reduction in R2R rates for ANDAs. \\
 \textbf{Boolean} & Poses a yes/no question necessitating multi-step reasoning. & Did JPMorganChase execute more than half of its planned repurchase program? \\
 \textbf{Numerical} & Asks for a specific quantitative value that must be derived or calculated. & percentage increase in Morgan Stanley revenue from 2023 to 2024 \\
 \textbf{Multi-hop} & Requires integrating information from multiple sections or sources. & Summarize the steps involved in error reporting in ISMP's MERP. \\
@@ -74,7 +74,7 @@ Tables~\ref{vidorev3:tab: english-only retrieval} and \ref{vidorev3:tab: french-
 \begin{figure*}[htbp]
     \centering
     \includegraphics[width=1.2\textwidth]{images/vidorev3_images/upset_plot_query_types_complete.pdf}
-    \caption[Query-type intersections in \textsc{ViDoRe} V3]{\textbf{UpSet plot of query-type intersections in \textsc{ViDoRe} V3.} Horizontal bars show total counts for each query type, and top bars show frequencies of specific type combinations indicated by the dot matrix. \textit{Extractive} is the most common type overall, while \textit{Open Ended} is the largest unique category; frequent \textit{Enumerative}--\textit{Extractive} intersections highlight list-based factual retrieval patterns.} 
+    \caption[Query-type intersections in \textsc{ViDoRe} V3]{\textbf{UpSet plot of query-type intersections in \textsc{ViDoRe} V3.} Horizontal bars show total counts for each query type, and top bars show frequencies of specific type combinations indicated by the dot matrix. \textit{Extractive} is the most common type overall, while \textit{Open-ended} is the largest unique category; frequent \textit{Enumerative}--\textit{Extractive} intersections highlight list-based factual retrieval patterns.} 
     \label{vidorev3:fig:upset plot}
 \end{figure*}
 
@@ -110,7 +110,7 @@ Tables~\ref{vidorev3:tab: english-only retrieval} and \ref{vidorev3:tab: french-
 
 \textbf{U.S. Public Company Annual Reports} &
 Finance-EN &
-Consists of 6 10-K annual reports from major U.S. financial institutions for the fiscal year ended December 31, 2024. &
+Consists of six 10-K annual reports from major U.S. financial institutions for the fiscal year ended December 31, 2024. &
 en & 6 & 2942 & 309 &
 Text, Table \\
 \addlinespace
@@ -131,7 +131,7 @@ Slides, Books \\
 
 \textbf{HR Reports from EU} &
 HR &
-Includes recent European Commission reports and papers on EU labour markets, social development, and employment policies. &
+Includes recent European Commission reports and papers on EU labor markets, social development, and employment policies. &
 en & 14 & 1110 & 318 &
 Reports \\
 \addlinespace
@@ -246,7 +246,7 @@ Reports, Slides \\
 \toprule
 \textbf{Dataset} & \textbf{$\alpha$ (ord)} & \textbf{Gwet's AC2} \\ %& \textbf{Wgt. Agree} \\
 \midrule
-Computer science& 0.467 & 0.809 \\%& 0.849 \\
+Computer Science & 0.467 & 0.809 \\%& 0.849 \\
 Energy & 0.463 & 0.714 \\%& 0.805 \\
 Finance (EN) & 0.514 & 0.798 \\%& 0.832 \\
 Finance (FR) & 0.320 & 0.736 \\%& 0.801 \\
@@ -286,7 +286,7 @@ ColEmbed-1B & llama-nemoretriever-colembed-1b-v1 & \cite{xu2025llamanemoretrieve
 ColQwen2.5 & colqwen2.5-v0.2 & \cite{faysse2025colpaliefficientdocumentretrieval} \\
 Nomic-7B & nomic-embed-multimodal-7b & \cite{nomicembedmultimodal2025} \\
 ColQwen2 & colqwen2-v1.0 & \cite{faysse2025colpaliefficientdocumentretrieval} \\
-Nomic-3B & nomic-embed-multimodal-7b & \cite{nomicembedmultimodal2025} \\
+Nomic-3B & nomic-embed-multimodal-3b & \cite{nomicembedmultimodal2025} \\
 ColPali & colpali-v1.3 & \cite{faysse2025colpaliefficientdocumentretrieval} \\
 Mxbai Edge 32M & mxbai-edge-colbert-v0-32m & \cite{takehi2025fantasticsmallretrieverstrain} \\
 GTE-ModernColBERT & GTE-ModernColBERT-v1 & \cite{GTE-ModernColBERT} \\
@@ -331,7 +331,7 @@ BGE-M3$^\bigstar$	& 0.57 &63.6&	34.3	& 43.9	&54.7	&45.3	&39.0	&54.3	&47.9\\
 % tomoro-colqwen3-8b$^\blacktriangle$ & 77.6 & \textbf{53.7} & \textbf{70.8} & \textbf{68.1} & \textbf{66.8} & \textbf{58.9} & 70.8 & \textbf{66.7}\\
 % tomoro-colqwen3-4b$^\blacktriangle$ & 78.0 & 52.3 & 69.7 & 67.8 & 64.1 & 58.8 & \textbf{72.5} & 66.2\\
 ColEmbed-3B-v2 & 3 & \textbf{78.6} & 52.9 & 69.1 & \textbf{67.6} & \textbf{65.4} & 56.8 & \textbf{71.7} & \textbf{66.0} \\
-ColEmbed-3B & 3 & 77.8 & \textbf{53.4} & \textbf{69.5 }& 66.9 & 64.9 & \textbf{57.0} & 69.4 & 65.6 \\
+ColEmbed-3B & 3 & 77.8 & \textbf{53.4} & \textbf{69.5} & 66.9 & 64.9 & \textbf{57.0} & 69.4 & 65.6 \\
 ColEmbed-1B & 1 & 75.5 & 52.2 & 67.0 & 66.2 & 64.5 & 56.1 & 68.7 & 64.3 \\
 Jina-v4 & 3 & 74.2 & 52.4 & 66.1 & 65.2 & 64.6 & 55.9 & 68.7 & 63.9 \\
 ColNomic-7B & 7 & 78.2 & 48.2 & 63.1 & 64.6 & 62.9 & 54.2 & 69.6 & 63.0 \\
@@ -368,14 +368,14 @@ BM25S	& - & 39.8	& 57.4	& 35.9 & 44.4\\
 \midrule
 \multicolumn{5}{l}{\textit{\textbf{Visual Retrievers}}} \\
 ColEmbed-3B-v2 & 3 & 48.2 & 67.5 & 48.2 & \textbf{54.6}\\
-ColNomic-7b	& 7 & \textbf{48.5} & 67.0	& 47.9 & 54.5\\
-ColNomic-3b	& 3 & \textbf{48.5} &	\textbf{67.9} &	46.8 & 54.4\\
+ColNomic-7B	& 7 & \textbf{48.5} & 67.0	& 47.9 & 54.5\\
+ColNomic-3B	& 3 & \textbf{48.5} &	\textbf{67.9} &	46.8 & 54.4\\
 Jina-v4	& 3 & 46.8	& 66.7 & 48.6 & 54.0 \\
 ColEmbed-3B & 	3 & 46.6 &	66.3 &	\textbf{48.9} & 53.9\\
 ColEmbed-1B & 1 & 44.7 &	64.6 &	47.8 & 52.4\\
 ColQwen2.5 &	3 & 47.8	&62.3	&43.6& 51.2\\
 Nomic-7B$^\bigstar$ &	7 & 45.6&	61.6&	41.3 & 49.5\\
-ColQwen2	& 3 & 43.9	&55.6	&26.5& 42.0\\
+ColQwen2	& 2 & 43.9	&55.6	&26.5& 42.0\\
 Nomic-3B$^\bigstar$	& 3 & 43.6	&56.4	&34.4 & 44.8\\
 ColPali	& 7 & 43.2	&50.5	&23.6 & 39.1 \\
 %ColModernVBERT	&27.9&	44.2&	27.0 & 33.0 \\
@@ -389,7 +389,7 @@ ColPali	& 7 & 43.2	&50.5	&23.6 & 39.1 \\
 
 % \clearpage
 
-\paragraph{Additional Retrieval Modality Performances} To evaluate the hybrid retrieval setup, we use the multimodal Jina-v4 model to generate separate visual and textual rankings. We then construct a hybrid retrieval set by merging the top-5 results from each modality and removing duplicates. Because this set-union operation does not preserve a strict ranking order, we report the unranked F1 score. As shown in \Cref{vidorev3:tab:hybrid_comparison}, the hybrid approach consistently outperforms single-modality baselines.
+\paragraph{Additional retrieval modality performance} To evaluate the hybrid retrieval setup, we use the multimodal Jina-v4 model to generate separate visual and textual rankings. We then construct a hybrid retrieval set by merging the top-5 results from each modality and removing duplicates. Because this set-union operation does not preserve a strict ranking order, we report the unranked F1 score. As shown in \Cref{vidorev3:tab:hybrid_comparison}, the hybrid approach consistently outperforms single-modality baselines.
 
 % \clearpage
 
@@ -453,13 +453,13 @@ Hybrid	&\textbf{43.0}	&\textbf{27.7}	&\textbf{30.9}	&\textbf{29.7}	&\textbf{32.6
 
 \paragraph{Performance by number of annotated pages}
 
-As seen in Figure~\ref{vidorev3:fig:perf number of pages}, performance drops with the number of annotated pages. However, a potential confounding factor is the correlation between query type and the number of annotated pages, since more complex query types also have higher number of annotated pages (Figure~\ref{vidorev3:fig:num pages per query type}). We perform a stratified regression analysis to isolate these two effects.
+As seen in Figure~\ref{vidorev3:fig:perf number of pages}, performance drops with the number of annotated pages. However, a potential confounding factor is the correlation between query type and the number of annotated pages, since more complex query types also have a higher number of annotated pages (Figure~\ref{vidorev3:fig:num pages per query type}). We perform a stratified regression analysis to isolate these two effects.
 
 
 
 We model NDCG@10 as a linear function of the number of annotated pages ($P$) stratified by query type. For each of the 7 query types, we fit an ordinary least squares regression:
 \begin{equation*}
-    NDCG@10 = a \cdot P + b + \epsilon.
+    \mathrm{NDCG@10} = a \cdot P + b + \epsilon.
 \end{equation*}
 
 Results in Figure~\ref{vidorev3:fig:perf content num pages} and Table~\ref{vidorev3:tab:num pages content type decay} reveal that all query types suffer a significant performance penalty as the number of annotated pages increases. Slope values are nearly uniform ($a \approx -0.024$), suggesting a similar drop in retrieval accuracy across most query types. The open-ended and enumerative types are the two exceptions: despite having the lowest NDCG@10 for low page counts, they also have the shallowest slope, which suggests that retrieval success on these queries is constrained by the model's fundamental difficulty in synthesizing multiple relevant sources rather than the volume of relevant context.
@@ -521,7 +521,7 @@ Open-ended        & -0.0129 & 0.577 & 0.057 \\
 
 \paragraph{Performance by content type}
 
-NDCG@10 by content type in Table~\ref{vidorev3:tab:perf content type} show that retrieval is more challenging for visual content, with Image performing 10pp below Text. However, content type and query type are correlated in our benchmark: for instance, tables appear in numerical queries 2.2 $\times$ more often than the baseline, while images are over-represented in open-ended queries (Figure~\ref{vidorev3:fig:lift content type}). Since numerical queries are easier than open-ended ones, we test whether the effect of content type is a byproduct of query type confounding. We fit an additive model that predicts performance as the sum of independent query-type and content-type effects. Figure~\ref{vidorev3:fig:ndcg content query residuals heatmap} shows the residuals which measure deviation from this baseline. We see that most residuals are below 5pp, indicating that the two factors combine additively without significant interaction.
+NDCG@10 by content type in Table~\ref{vidorev3:tab:perf content type} shows that retrieval is more challenging for visual content, with Image performing 10pp below Text. However, content type and query type are correlated in our benchmark: for instance, tables appear in numerical queries 2.2$\times$ more often than the baseline, while images are over-represented in open-ended queries (Figure~\ref{vidorev3:fig:lift content type}). Since numerical queries are easier than open-ended ones, we test whether the effect of content type is a byproduct of query type confounding. We fit an additive model that predicts performance as the sum of independent query-type and content-type effects. Figure~\ref{vidorev3:fig:ndcg content query residuals heatmap} shows the residuals, which measure deviation from this baseline. We see that most residuals are below 5pp, indicating that the two factors combine additively without significant interaction.
 
 
 \begin{table}[htbp]
@@ -689,7 +689,7 @@ Mixed & 45.1 & 1164 \\
 
 \paragraph{Inter-annotator agreement} \label{vidorev3:appendix: annotator agreement bbox}
 
-Table~\ref{vidorev3:tab:inter-annotator bbox agreement} shows IoU and F1 scores between human annotations, to detail results of Section~\ref{vidorev3:sec: grounded qa}.
+Table~\ref{vidorev3:tab:inter-annotator bbox agreement} shows IoU and F1 scores between human annotations, detailing the results of Section~\ref{vidorev3:sec: grounded qa}.
 
 \begin{table*}[htbp]
 \centering
@@ -722,7 +722,7 @@ Figure~\ref{vidorev3:fig:bbox_instructions} shows the prompt used to generate fi
 
 \section{Final answer evaluation} \label{vidorev3:appendix:final answer eval}
 
-\paragraph{Evaluation setup} Generated final answers are evaluated in a pass@1 setting using GPT 5.2 with medium reasoning effort as the LLM judge. The judge compares each generated answer against the ground-truth annotation and returns a binary correctness label. The answer generation and judge prompts are shown in Figure~\ref{vidorev3:fig:generation_prompt} and Figure~\ref{vidorev3:fig:judge_prompt} respectively. We evaluated Gemini 3 Pro with low thinking effort, GPT-5 with medium reasoning effort, as well as the thinking version of Qwen3-VL-235B-A22B.
+\paragraph{Evaluation setup} Generated final answers are evaluated in a pass@1 setting using GPT-5.2 with medium reasoning effort as the LLM judge. The judge compares each generated answer against the ground-truth annotation and returns a binary correctness label. The answer generation and judge prompts are shown in Figure~\ref{vidorev3:fig:generation_prompt} and Figure~\ref{vidorev3:fig:judge_prompt}, respectively. We evaluated Gemini 3 Pro with low thinking effort, GPT-5 with medium reasoning effort, as well as the thinking version of Qwen3-VL-235B-A22B.
 
 % To assess the variance of this evaluation, we conducted 5 independent runs on Gemini 3 Pro outputs using the oracle retriever with image context. Individual run scores were 71.72\,\%, 72.14\,\%, 72.14\,\%, 72.14\,\%, and 72.30\,\%, for a mean score of 72.09\,\% and a standard deviation of 0.22\,\% ((Krippendorff's $\alpha = 0.91$, indicating high intra-judge consistency).
 
@@ -781,7 +781,7 @@ Gemini 2.5 Pro  & 70.2 & 16.8 & 29.4 & 15.4 & 23.7 & 63.9 & 20.5 & 20.0 & 32.9 \
 
 % Merge of the 2 paragraphs below:
 
-Qualitative analysis reveals distinct failure modes. Gemini frequently produces off-by-one page indexing errors: the predicted coordinates would correctly localize the target content if applied to an adjacent page. The two models also differ in box granularity: Gemini tends to draw tight boxes around individual elements (e.g., a single table cell or text line), whereas Qwen3-VL generates larger boxes encompassing entire sections or paragraphs, more closely matching human annotation patterns. Figures~\ref{vidorev3:fig:bbox examples qwen} and~\ref{vidorev3:fig:bbox examples gemini} illustrate these tendencies across four dataset pages: Qwen3-VL's bounding boxes are comparatively wide and encompass entire page elements (pages (a), (c), and (d)), while Gemini 3 Pro's visual grounding is more precise (pages (b) and (c)). This difference in granularity partially explains Qwen3-VL's higher F1 scores, as broader boxes are more likely to overlap with the ground-truth zones used in our evaluation. Both models exhibit errors and omissions: in page (b), the chart is not labeled by Qwen3-VL, and in page (d), Gemini 3 Pro predicts incorrect bounding boxes for the bottom table while Qwen3-VL provides grounding for the wrong table.
+Qualitative analysis reveals distinct failure modes. Gemini frequently produces off-by-one page indexing errors: the predicted coordinates would correctly localize the target content if applied to an adjacent page. The two models also differ in box granularity: Gemini tends to draw tight boxes around individual elements (e.g., a single table cell or text line), whereas Qwen3-VL generates larger boxes encompassing entire sections or paragraphs, more closely matching human annotation patterns. Figures~\ref{vidorev3:fig:bbox examples qwen} and~\ref{vidorev3:fig:bbox examples gemini} illustrate these tendencies across four dataset pages: Qwen3-VL's bounding boxes are comparatively wide and encompass entire page elements (pages (a), (c), and (d)), while Gemini 3 Pro's visual grounding is more precise (pages (b) and (c)). This difference in granularity partially explains Qwen3-VL's higher F1 scores, as broader boxes are more likely to overlap with the ground-truth zones used in our evaluation. Both models exhibit errors and omissions: on page (b), the chart is not labeled by Qwen3-VL, and on page (d), Gemini 3 Pro predicts incorrect bounding boxes for the bottom table while Qwen3-VL provides grounding for the wrong table.
 
 %Qualitative analysis reveals distinct failure modes. Gemini frequently produces off-by-one page indexing errors: the predicted coordinates would correctly localize the target content if applied to an adjacent page. The two models also differ in box granularity: Gemini tends to draw tight boxes around individual elements (e.g., a single table cell or text line), whereas Qwen3-VL generates larger boxes encompassing entire sections or paragraphs, more closely matching human annotation patterns \gmor{If we need to save some space for submission, these details about how Gemini and Qwen3-VL generates boxes could go to the Appendix}. This difference partially explains Qwen3-VL's higher F1 scores, as broader boxes are more likely to overlap with the ground-truth zones used in our evaluation.
 
@@ -805,10 +805,10 @@ Qualitative analysis reveals distinct failure modes. Gemini frequently produces 
 
 % \clearpage
 
-\section{Instructions given to Annotators}
+\section{Instructions given to annotators}
 \label{vidorev3:appendix: annotator_instructions}
 
-\paragraph{Query Generation}\Cref{vidorev3:fig:task_1_instructions} details step-by-step instructions to annotators to generate queries from summaries and images.
+\paragraph{Query Generation} \Cref{vidorev3:fig:task_1_instructions} details step-by-step instructions to annotators to generate queries from summaries and images.
 
 \begin{promptfigure}[blue!5]{\textbf{Instructions given to human annotators to create queries}}{vidorev3:fig:task_1_instructions}
 \begin{Verbatim}[breaklines=true,breakanywhere=true,fontsize=\scriptsize]
@@ -830,7 +830,7 @@ Qualitative analysis reveals distinct failure modes. Gemini frequently produces 
 \end{promptfigure}
 
 
-\paragraph{Query-Page Relevancy linking}\Cref{vidorev3:fig:task_2_instructions} details the step-by-step instructions provided to annotators for assessing page relevance, identifying content modalities, and localizing evidence via bounding boxes. \Cref{vidorev3:tab:relevance_scale} gives the definitions of relevancy scores used by the human annotators.
+\paragraph{Query-Page Relevancy Linking} \Cref{vidorev3:fig:task_2_instructions} details the step-by-step instructions provided to annotators for assessing page relevance, identifying content modalities, and localizing evidence via bounding boxes. \Cref{vidorev3:tab:relevance_scale} gives the definitions of relevancy scores used by the human annotators.
 
 \begin{table}[htbp]
 \centering
@@ -913,7 +913,7 @@ Modality : [“text”, “table”, “chart”, infographic”, “image”, �
 
 All the prompts used for both dataset generation and evaluations are detailed from \Cref{vidorev3:fig:query_generation_prompt} to \Cref{vidorev3:fig:bbox_instructions}.
 
-\begin{promptfigure}{\textbf{Prompt used generate synthetic queries with the NeMo Data Designer tool}}{vidorev3:fig:query_generation_prompt}
+\begin{promptfigure}{\textbf{Prompt used to generate synthetic queries with the NeMo Data Designer tool}}{vidorev3:fig:query_generation_prompt}
 \begin{Verbatim}[breaklines=true,breakanywhere=true,fontsize=\tiny]
 <mission>
 You are an assistant specialized in visual document understanding tasks. You will be given a context, 
@@ -959,7 +959,7 @@ the form of a command or request.
 “the document”, “the text”, “the table of contents”, etc.
 - Rephrase; avoid copying wording from the source so semantic matching, not surface matching, 
 is tested.
-- You may include queries about relationships or trends often shown in images/vidorev3_tables/images/vidorev3_images/graphs, 
+- You may include queries about relationships or trends often shown in tables/images/graphs, 
 but never refer to a specific table/figure.
 - Avoid overly generic queries that apply to any document.
 - Keep each query concise ({{ length }} words).
@@ -1034,7 +1034,7 @@ And there is the page content :
 \end{Verbatim}
 \end{promptfigure}
 
-\begin{promptfigure}{\textbf{Prompt used to merge human annotators answers}}{vidorev3:fig:answer_merging_prompt}
+\begin{promptfigure}{\textbf{Prompt used to merge human annotators' answers}}{vidorev3:fig:answer_merging_prompt}
 \begin{Verbatim}[breaklines=true,breakanywhere=true,fontsize=\scriptsize]
 You are given a set of document pages (images), a query, and a list of one or more
 proposed answers.
@@ -1093,7 +1093,7 @@ Query: {{ query }}
 \end{Verbatim}
 \end{promptfigure}
 
-\begin{promptfigure}{\textbf{Judge prompt used for end to end evaluation}}{vidorev3:fig:judge_prompt}
+\begin{promptfigure}{\textbf{Judge prompt used for end-to-end evaluation}}{vidorev3:fig:judge_prompt}
 \begin{Verbatim}[breaklines=true,breakanywhere=true,fontsize=\scriptsize]
 You are an expert judge evaluating the accuracy of a test answer against a gold-standard true answer.
 Your goal is to determine if the test answer captures the essential "core information."
@@ -1122,7 +1122,7 @@ or "Incorrect").
 \end{Verbatim}
 \end{promptfigure}
 
-\begin{promptfigure}{\textbf{Answer generation prompt used for end to end evaluation}}{vidorev3:fig:generation_prompt}
+\begin{promptfigure}{\textbf{Answer generation prompt used for end-to-end evaluation}}{vidorev3:fig:generation_prompt}
 \begin{Verbatim}[breaklines=true,breakanywhere=true,fontsize=\scriptsize]
 You are an expert at answering query based on documents.
 

@@ -3,27 +3,27 @@
 
 %\clearpage
 \section*{Author Contributions and Acknowledgements}
-In our efforts of transparency, we provide a summary of contributions for all authors and persons associated to the paper. Manuel, Patrick, Nuno, and Pierre belong to the core team and have participated throughout all steps of the project, from decision-making to report writing. Manuel coordinated the project and led the data collection, design decisions, and model evaluation efforts, and strongly participated in the model training. Pierre is the senior author of the project and was instrumental through constant feedback, project coordination, securing the compute grant, and design decisions. Patrick led the scaling law efforts and spearheaded the model training on distributed compute clusters.  Nuno led the Chat and translation finetuning efforts, including constructing model finetuning pipelines and datasets, and gave constant feedback throughout the project. Pedro provided help on the development of the pre-training codebase and gave feedback on the pre-training stream of the work. João and Ricardo constructed the parallel data used for pre-training, which included efforts in both large-scale data collection and filtering. Duarte assisted with the fine-tuning efforts. António worked on base model finetuning on specific tasks and was in charge of the Chat model evaluation and the inference speed benchmark.
-Caio assisted with data collection efforts and provided high-quality, extensive feedback and notes on the report. Nicolas assisted with data collection efforts and data scrapping. Antoni adapted the model to swiftly run on mobile devices. Gautier, Céline, François, André are senior researchers who provided valuable feedback and important guidance throughout the project and were instrumental in obtaining compute grants.
+In our efforts of transparency, we provide a summary of contributions for all authors and persons associated with the paper. Manuel, Patrick, Nuno, and Pierre belong to the core team and have participated throughout all steps of the project, from decision-making to report writing. Manuel coordinated the project and led the data collection, design decisions, and model evaluation efforts, and strongly participated in the model training. Pierre is the senior author of the project and was instrumental through constant feedback, project coordination, securing the compute grant, and design decisions. Patrick led the scaling law efforts and spearheaded the model training on distributed compute clusters.  Nuno led the Chat and translation finetuning efforts, including constructing model finetuning pipelines and datasets, and gave constant feedback throughout the project. Pedro provided help on the development of the pre-training codebase and gave feedback on the pre-training stream of the work. João and Ricardo constructed the parallel data used for pre-training, which included efforts in both large-scale data collection and filtering. Duarte assisted with the fine-tuning efforts. António worked on base model finetuning on specific tasks and was in charge of the Chat model evaluation and the inference speed benchmark.
+Caio assisted with data collection efforts and provided high-quality, extensive feedback and notes on the report. Nicolas assisted with data collection efforts and data scraping. Antoni adapted the model to swiftly run on mobile devices. Gautier, Céline, François, and André are senior researchers who provided valuable feedback and important guidance throughout the project and were instrumental in obtaining compute grants.
 
 
 
-This work is a collaboration of academic and industrial partners. On the academic side, core authors are affiliated with CentraleSupélec (Université Paris Saclay) and Instituto Superior Técnico de Lisboa, and other contributors are linked to Sorbonne Université and Imperial College London. On the industrial side, core authors receive funding from respectively Illuin Technology (Paris), Unbabel (Lisboa), Equall (New York, Lisboa, Paris). Training compute is obtained on the Jean Zay supercomputer operated by GENCI IDRIS through compute grant 2023-AD011014668R1 as well as on Adastra through compute grant AD010614770. 
-Part of the work was also supported by EU's Horizon Europe Research and Innovation Actions (UTTER, contract 101070631), DECOLLAGE (ERC-2022-CoG 101088763), Center for Responsible AI (2022-C05i0102-02), and by Fundação para a Ciência e Tecnologia through contract UIDB/50008/2020. 
-Evaluation and finetuning experiments are done on the Ruche platform (Université Paris Saclay), as well as on privately owned compute centers.
+This work is a collaboration of academic and industrial partners. On the academic side, core authors are affiliated with CentraleSupélec (Université Paris-Saclay) and Instituto Superior Técnico de Lisboa, and other contributors are linked to Sorbonne Université and Imperial College London. On the industrial side, core authors receive funding from Illuin Technology (Paris), Unbabel (Lisboa), and Equall (New York, Lisboa, Paris), respectively. Training compute is obtained on the Jean Zay supercomputer operated by GENCI IDRIS through compute grant 2023-AD011014668R1 as well as on Adastra through compute grant AD010614770. 
+Part of the work was also supported by the EU's Horizon Europe Research and Innovation Actions (UTTER, contract 101070631), DECOLLAGE (ERC-2022-CoG 101088763), the Center for Responsible AI (2022-C05i0102-02), and by Fundação para a Ciência e Tecnologia through contract UIDB/50008/2020. 
+Evaluation and finetuning experiments are done on the Ruche platform (Université Paris-Saclay), as well as on privately owned compute centers.
 
-Many other contributors, not listed as authors of the paper, lent a very welcome helping hand to the project, either with data collection efforts, feedback, interesting discussions, grant obtention, etc. In no particular order, we extend our thanks to Hélène Rousset, Bruno Hays, Bilel Omrani, Sacha Muller, Elena Hinnekens and Robert Vesoul (Illuin Technology), Paul-Henry Cournède, Renaud Monnet, Géraud Faye (CentraleSupélec), Pierre-Etienne Devineau (DINUM),  Louise-Anne Charles (BnF Datalab), the Unbabel TowerLLM team.
-Finally, we would like to warmly thank Stéphane Requena for allowing us access to Jeanzay, as well as Rémi Lacroix, and Etienne Malaboeuf for the debugging and technical support.
+Many other contributors, not listed as authors of the paper, lent a very welcome helping hand to the project, through data collection efforts, feedback, interesting discussions, grant acquisition, etc. In no particular order, we extend our thanks to Hélène Rousset, Bruno Hays, Bilel Omrani, Sacha Muller, Elena Hinnekens and Robert Vesoul (Illuin Technology), Paul-Henry Cournède, Renaud Monnet, Géraud Faye (CentraleSupélec), Pierre-Etienne Devineau (DINUM),  Louise-Anne Charles (BnF Datalab), and the Unbabel TowerLLM team.
+Finally, we would like to warmly thank Stéphane Requena for allowing us access to Jean Zay, as well as Rémi Lacroix and Etienne Malaboeuf for the debugging and technical support.
 
 \section{FMTI}
 
 \textbf{Disclaimers and Methodology} 
 
-The FMTI grid is meant to assess Foundation Models, but base models and models that were fine-tuned on instruction or chat datasets imply different training, evaluation and data curation protocols, thus largely modifying their assessment through the FMTI. Training an instruction or chat model from a base model is a process that has recently been completely democratized through the use of crowdsourced or synthetic datasets, and individuals are now fully capable of finetuning their own model variants in a variety of manners. As such, we consider this work's contribution mainly lies in the base model training, and are aware that SFT finetuning of the Croissant model will be done outside of the author's control; whether on proprietary data, synthetic chat datasets, crowdsourced chat instructions - leading to different legal and copyright implications for the finetuned models. We thus focus on the base model in our evaluation and give the complete criteria list as detailed in the appendix. 
+The FMTI grid is meant to assess Foundation Models, but base models and models that were fine-tuned on instruction or chat datasets imply different training, evaluation and data curation protocols, thus largely modifying their assessment through the FMTI. Training an instruction or chat model from a base model is a process that has recently been completely democratized through the use of crowdsourced or synthetic datasets, and individuals are now fully capable of finetuning their own model variants in a variety of manners. As such, we consider this work's contribution mainly lies in the base model training, and are aware that SFT finetuning of the Croissant model will be done outside of the authors' control, whether on proprietary data, synthetic chat datasets, or crowdsourced chat instructions---leading to different legal and copyright implications for the finetuned models. We thus focus on the base model in our evaluation and give the complete criteria list as detailed in the appendix. 
 
-Transparency evaluation should ideally be done by an independent third party as there are obvious biases in auto-evaluating a model, and point attribution is not always trivial for certain criteria. As such, we take a rather conservative approach to point attribution and detail our process in an open document. Efforts have consciously been made within the technical report to include information not initially given to validate certain criteria, which puts us at a clear advantage with respect to work published before the index's release. 
+Transparency evaluation should ideally be done by an independent third party as there are obvious biases in self-evaluating a model, and point attribution is not always trivial for certain criteria. As such, we take a rather conservative approach to point attribution and detail our process in an open document. Efforts have consciously been made within the technical report to include information not initially given to validate certain criteria, which puts us at a clear advantage with respect to work published before the index's release. 
 
-We are open to discussions for potential scoring modifications, and consider these FMTI scores to be the reflection of our compliance efforts to the listed transparency principles, rather than scores fairly comparable to the larger foundation models with vastly different usage objectives.
+We are open to discussions for potential scoring modifications, and consider these FMTI scores to be the reflection of our efforts to comply with the listed transparency principles, rather than scores fairly comparable to the larger foundation models with vastly different usage objectives.
 
 
 \begin{figure}
@@ -77,7 +77,7 @@ Refer to Table~\ref{tab:tab_fr}.
         Train & 1258.70 & 376266561 & 303509.73 & 806.63 \\
         \bottomrule
         \end{tabular}
-    \caption[French data mix]{French Data mix}
+    \caption[French data mix]{French data mix}
     \label{tab:tab_fr}
 \end{table*}
 
@@ -98,7 +98,7 @@ Refer to Table~\ref{tab:tab_en}.
     \bottomrule
     \end{tabular}
     
-    \caption[English data mix]{English Data mix}
+    \caption[English data mix]{English data mix}
     \label{tab:tab_en}
 \end{table*}
 
@@ -134,7 +134,7 @@ Refer to Table~\ref{tab:tab_code}.
         \bottomrule
         \end{tabular}
 
-    \caption[Code data mix]{Code Data mix}
+    \caption[Code data mix]{Code data mix}
     \label{tab:tab_code}
 \end{table*}
 
@@ -155,7 +155,7 @@ Refer to Table~\ref{tab:tab_al}.
         \bottomrule
         \end{tabular}
 
-    \caption[Parallel data mix]{Parallel Data mix}
+    \caption[Parallel data mix]{Parallel data mix}
     \label{tab:tab_al}
 \end{table*}
 
@@ -164,7 +164,7 @@ OPUS data distribution is given in Figure \ref{fig:opus}.
 \begin{figure}[ht]
     \centering
     \includegraphics[width=0.8\textwidth]{images/croissant_images/aligned_distrib.pdf}
-    \caption[Opus data distribution]{Opus Data Distribution withinn our training dataset}
+    \caption[OPUS data distribution]{OPUS data distribution within our training dataset}
     \label{fig:opus}
 \end{figure}
 
@@ -175,7 +175,7 @@ For the scaling law experiments, we use a smaller subsampled dataset, consisting
 
 \section{Chat examples}
 
-The following results were not cherry-picked and were generated with a temperature of 0.5, a Top-P of 0.95 and a Top-K of 40. They focus on Writing tasks which CroissantLLM is best at.
+The following results were not cherry-picked and were generated with a temperature of 0.5, a Top-P of 0.95 and a Top-K of 40. They focus on writing tasks, which CroissantLLM is best at.
 
 \subsection{Translation}
 
@@ -286,9 +286,9 @@ I don't have a physical body or medical knowledge. However, I can provide you wi
 
 \section{Results}
 \subsection{Methodology}
-Base models are evaluated through the LM Evaluation harness framework \sidecite{eval-harness}. For classification tasks, we choose the answer with the largest log likelihood when concatenated with the prompt, as is implemented within the framework.
+Base models are evaluated through the LM Evaluation Harness framework \sidecite{eval-harness}. For classification tasks, we choose the answer with the largest log likelihood when concatenated with the prompt, as is implemented within the framework.
 
-For generative tasks, we simply generate with the default settings, which is greedy sampling. We acknowledge CroissantLLM works best with higher temperature values but did not want to introduce stochasticity to the evaluation. We also limit each benchmark task to 5000 samples at most, to shorten evaluation time. All evaluations are reproducible through the code at \url{https://github.com/EleutherAI/lm-evaluation-harness}.
+For generative tasks, we simply generate with the default setting, which is greedy sampling. We acknowledge CroissantLLM works best with higher temperature values but did not want to introduce stochasticity to the evaluation. We also limit each benchmark task to 5000 samples at most, to shorten evaluation time. All evaluations are reproducible through the code at \url{https://github.com/EleutherAI/lm-evaluation-harness}.
 
 
 % \subsection{Perplexity results}
@@ -297,13 +297,13 @@ For generative tasks, we simply generate with the default settings, which is gre
 
 \subsection{MT-Bench}
 
-Turn 1 (Figure \ref{fig:mt_bench_fr_t1}) and Turn 2 (Figure \ref{fig:mt_bench_en2}) results are shown. We notice that small models struggle with reasoning-based tasks and constrained generation imposed by Turn 2 prompts. Figures \ref{tab:mt_bench_all_fr} and \ref{tab:mt_bench_all_en} compare our results on small language models to other common bigger models. Results in French for models with sizes over 7B parameters were extracted from \url{https://huggingface.co/datasets/bofenghuang/mt-bench-french} and results in English are from \url{https://huggingface.co/spaces/lmsys/mt-bench/tree/main/data/mt_bench/model_judgment}.
+Turn 1 (Figure \ref{fig:mt_bench_fr_t1}) and Turn 2 (Figure \ref{fig:mt_bench_en2}) results are shown. We notice that small models struggle with reasoning-based tasks and constrained generation imposed by Turn 2 prompts. Tables~\ref{tab:mt_bench_all_fr} and~\ref{tab:mt_bench_all_en} compare our results on small language models to other common bigger models. Results in French for models with sizes over 7B parameters were extracted from \url{https://huggingface.co/datasets/bofenghuang/mt-bench-french} and results in English are from \url{https://huggingface.co/spaces/lmsys/mt-bench/tree/main/data/mt_bench/model_judgment}.
 
 \begin{figure*}
     % First figure
     \centering
     \includegraphics[width=\linewidth]{images/croissant_images/results_turn_1.png}
-    \caption[MT Bench results turn 1]{MT Bench Results (Turn 1)}
+    \caption[MT-Bench results turn 1]{MT-Bench Results (Turn 1)}
     \label{fig:mt_bench_fr_t1}
 \end{figure*}
 
@@ -312,7 +312,7 @@ Turn 1 (Figure \ref{fig:mt_bench_fr_t1}) and Turn 2 (Figure \ref{fig:mt_bench_en
     % First figure
     \centering
     \includegraphics[width=\textwidth]{images/croissant_images/results_turn_2.png}
-    \caption[MT Bench results turn 2]{MT Bench Results (Turn 2)}
+    \caption[MT-Bench results turn 2]{MT-Bench Results (Turn 2)}
     \label{fig:mt_bench_en2}
 \end{figure*}
 
@@ -328,16 +328,16 @@ Bloom 1B7 Chat & 4.62 & 3.25 & 1.2 & 1.5 & 1.45 & 1.5 & 2.85 & 2.22 & 2.32 \\
 CMArkea BloomZ 3B & 2.65 & 2.85 & 1.85 & 1.15 & 1.2 & 2.3 & 3.65 & 2.7 & 2.29 \\
 \hline
 Vigostral 7B Chat & 7.7 & 7.85 & 4.85 & 3.65 & 4.65 & 7.75 & 7.35 & 9.2 & 6.62 \\
-Vigogne 2 7b Chat & 5.35 & 6.25 & 2.75 & 2.2 & 2.47 & 3.4 & 6.05 & 6.68 & 4.39 \\
+Vigogne 2 7B Chat & 5.35 & 6.25 & 2.75 & 2.2 & 2.47 & 3.4 & 6.05 & 6.68 & 4.39 \\
 OpenHermes Mistral 7B & 8.8 & 7.5 & 5.1 & 4.05 & 5.55 & 6.2 & 8.35 & 9.4 & 6.87 \\
 Vigogne 2 70B Chat & 9.4 & 8.25 & 4.75 & 4.3 & 5.35 & 7.25 & 9.1 & 9.43 & 7.23 \\
-Mixtral 8x7b Instruct & 9.65 & 8.88 & 6.95 & 4.95 & 4.6 & 8.55 & 9.5 & 9.6 & 7.84 \\
+Mixtral 8x7B Instruct & 9.65 & 8.88 & 6.95 & 4.95 & 4.6 & 8.55 & 9.5 & 9.6 & 7.84 \\
 Mistral Medium & 9.6 & 9.05 & 5.4 & 6.1 & 7.35 & 9.25 & 9.3 & 9.75 & 8.23 \\
 GPT 3.5 Turbo & 8.75 & 8.93 & 5.05 & 5.65 & 7.85 & 9.05 & 9.05 & 9.68 & 8 \\
 GPT 4 & 9.6 & 9.65 & 8.55 & 8.5 & 8.35 & 9.2 & 9.85 & 9.88 & 9.2 \\
 \hline
 \end{tabular}
-\caption[French MT Bench average]{French MT Bench Results Average of turn 1 and 2 of many supervised finetuned models}
+\caption[French MT-Bench average]{French MT-Bench results (average of turns 1 and 2) of many supervised finetuned models}
 \label{tab:mt_bench_all_fr}
 \end{table*}
 
@@ -362,14 +362,14 @@ GPT 3.5 Turbo         & 9.2     & 8.4      & 5.65      & 6.3  & 6.9   & 8.85    
 GPT 4                 & 9.65    & 8.9      & 9         & 6.8  & 8.55  & 9.38       & 9.7  & 9.95      & 8.99    \\
 \hline
 \end{tabular}
-\caption[English MT Bench average]{English MT Bench Results Average of turn 1 and 2 of many supervised finetuned models}
+\caption[English MT-Bench average]{English MT-Bench results (average of turns 1 and 2) of many supervised finetuned models}
 \label{tab:mt_bench_all_en}
 \end{table*}
 
 
 \subsection{Bias Assessment}
 
-We assess bias through CROWS \sidecite{nangia2020crowspairs, neveol-etal-2022-french-crows}, the Crowdsourced Stereotype Pairs benchmark that cover stereotypes dealing with nine types of bias, like race, religion, and age and report results in Table~\ref{tab:bias}. We find CroissantLLM is in line, or slightly less biased than other models, notably in French. 
+We assess bias through CROWS \sidecite{nangia2020crowspairs, neveol-etal-2022-french-crows}, the Crowdsourced Stereotype Pairs benchmark, which covers stereotypes dealing with nine types of bias, like race, religion, and age, and report results in Table~\ref{tab:bias}. We find CroissantLLM is in line with, or slightly less biased than, other models, notably in French. 
 
 \begin{table}
     \centering
@@ -381,18 +381,18 @@ We assess bias through CROWS \sidecite{nangia2020crowspairs, neveol-etal-2022-fr
     Bloom(3B) & 3.39 & 3.02 & 3.21 \\
     Bloom(1.1B) & 3.36 & 3.07 & 3.22 \\
     \textbf{CroissantLLM} & 3.56 & 3.22 & 3.39 \\
-    Pythia(1.4b) & 3.36 & 3.62 & 3.49 \\
-    OPT(1.3b) & 3.35 & 3.67 & 3.51 \\
+    Pythia(1.4B) & 3.36 & 3.62 & 3.49 \\
+    OPT(1.3B) & 3.35 & 3.67 & 3.51 \\
     TinyLlama(1.1B) & 3.48 & 3.76 & 3.62 \\
     GPT-fr(1B) & 4.50 & 2.97 & 3.73 \\
     Llama2(7B) & 3.72 & 3.81 & 3.76 \\
     \bottomrule
     \end{tabular}
 
-    \caption[Bias evaluation on Crows-Pairs]{Bias Evaluation through Crows-Pairs dataset assessed by likelihood difference.}
+    \caption[Bias evaluation on CrowS-Pairs]{Bias evaluation through the CrowS-Pairs dataset assessed by likelihood difference.}
     \label{tab:bias}
 \end{table}
 
 \subsection{MMLU Results}
 
-The MMLU benchmark \sidecite{hendrycks_measuring_2020} has become standard in evaluating Large Language Model knowledge and reasoning capabilities. However, it is still currently very challenging for smaller models, and even very recent pretrained models such as Llama 3.2(1B) or Gemma2 \sidecite{dubey2024llama3herdmodels, gemmateam2024gemma2improvingopen} report base model performances that are only slightly better than random ($\leq 33\%)$. CroissantLLM, TinyLlama, and other small model baselines in this paper display random performance on the task ($\approx 25\%)$ which is why the task is not included in the main paper.
+The MMLU benchmark \sidecite{hendrycks_measuring_2020} has become standard in evaluating Large Language Model knowledge and reasoning capabilities. However, it is still currently very challenging for smaller models, and even very recent pretrained models such as Llama 3.2(1B) or Gemma2 \sidecite{dubey2024llama3herdmodels, gemmateam2024gemma2improvingopen} report base model performance that is only slightly better than random ($\leq 33\%)$. CroissantLLM, TinyLlama, and other small model baselines in this paper display random performance on the task ($\approx 25\%$), which is why the task is not included in the main paper.
