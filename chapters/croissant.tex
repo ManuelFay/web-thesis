@@ -166,7 +166,7 @@ We ensure data is of good quality and correctly tagged in French through sampled
 % desvrive the toxicuty filtering
 
 \textbf{Legal and Administrative Data.}
-We introduce 5.3B tokens of data from the French government's open data initiative, ranging from legal tasks to parliamentary discussions and financial transcripts (\emph{e.g.}\ legal and administrative jargon). These texts originate from 13 different datasets (the OpenData corpus) and were collected from the French government's open data platform.\sidenote{Data is released at \url{https://echanges.dila.gouv.fr/OPENDATA/} with the ETALAB open license \url{https://www.etalab.gouv.fr/wp-content/uploads/2017/04/ETALAB-Licence-Ouverte-v2.0.pdf}}
+We introduce 5.3B tokens of data from the French government's open data initiative, ranging from legal texts to parliamentary discussions and financial transcripts (\emph{e.g.}\ legal and administrative jargon). These texts originate from 13 different datasets (the OpenData corpus) and were collected from the French government's open data platform.\sidenote{Data is released at \url{https://echanges.dila.gouv.fr/OPENDATA/} with the ETALAB open license \url{https://www.etalab.gouv.fr/wp-content/uploads/2017/04/ETALAB-Licence-Ouverte-v2.0.pdf}}
 To ensure other French-speaking countries are represented, we add 68M tokens of data from Swiss legislation retrieved from government sources.
 We perform steps to process, filter, and run exact deduplication on these documents.
 
@@ -392,7 +392,7 @@ Interestingly, the model we trained is not ``compute-optimal'' according to Chin
 
 % LLM base model evaluation often consists of assessing model performance on a series of standardized English language benchmarks, such as HellaSwag, ArcQ, BoolQ, MMLU, etc. Instruction or Chat Fine-tuned model variants have been shown to perform slightly better on these benchmarks than their base counterparts, and can also be evaluated on their capacity to follow instructions (MT-Bench, LMSys Eval arena).
 
-We hope to extend base model evaluation past English benchmarking alone and assess model capabilities in French, aiming for broad coverage across orthogonal capabilities to observe the effect of truly bilingual pre-training. Our evaluation efforts are rooted in transparency, and all results reported in the main technical report are reproducible through code that is open-sourced and public data.\sidenote{All benchmarks are made available and links will be provided in the non-anonymous version of this work.}
+We hope to extend base model evaluation past English benchmarking alone and assess model capabilities in French, aiming for broad coverage across orthogonal capabilities to observe the effect of truly bilingual pre-training. Our evaluation efforts are rooted in transparency, and all results reported in the main technical report are reproducible through code that is open-sourced and public data.
 % \sidenote{Evaluation is ran through the LM Evaluation harness \sidecite{eval-harness}. Datasets used are grouped in the following collection: \url{https://huggingface.co/collections/manu/frenchbench-evaluation-datasets-65bbcbf3987c4be8a5e9a2ef}}
 
 \subsection{English}
@@ -421,7 +421,7 @@ FrenchBench comprises several tasks, some included from previous benchmark datas
 \subsubsection{FrenchBench Gen}
 FrenchBench assesses the generative capabilities of LLMs in a few-shot setting. Tasks include title generation, summarization, question generation, and question answering. We detail the tasks and the evaluation metrics used below.
 
-\textbf{FQuAD.} FQuAD \sidecite{dhoffschmidt2020fquad} is a French Question Answering dataset, containing manually annotated sets of Wikipedia passages, questions, and extractive answer spans in the SQuAD format. This high-quality dataset is one of the rare human-annotated French datasets and we rely on its public evaluation split for 4 of the FrenchBench tasks. 
+\textbf{FQuAD.} FQuAD \sidecite{dhoffschmidt2020fquad} is a French Question Answering dataset, containing manually annotated sets of Wikipedia passages, questions, and extractive answer spans in the SQuAD format. This high-quality dataset is one of the rare human-annotated French datasets and we rely on its public evaluation split for 3 of the FrenchBench tasks. 
 
 \textit{FQuADGenQ} is a question generation task in which passages and answers are given to the model in a few-shot manner, and we compute the ROUGE1 score \sidecite{lin-2004-rouge} with the gold questions. 
 
@@ -901,4 +901,4 @@ Users are free to download and use the model and the associated resources at wil
 
 \textbf{Risk Assessment.} Our extensive evaluation process and the small scale of the CroissantLLM models allow us to confidently release all artifacts in our efforts of transparency without fear of potential misuse beyond what existing models of larger size already enabled. We staged our release by first giving model access to a dozen individuals and enabling them to experiment with it, through finetuning experiments, chat interactions, etc. Their feedback was aligned with the authors' observations in terms of the model capabilities and limitations and no warning flag was raised in terms of toxic content generation or otherwise harmful model behavior.  We are confident the release will enable in-depth studying of large language models and outweigh the potential risks.
 % Give examples !
-To further strengthen compliance with FMTI guidelines, we will inform of any government inquiries regarding our model. We also indicate that users are responsible for the content they generate through the use of CroissantLLM and no redress mechanisms exist for harmful content disclosure.
+To further strengthen compliance with FMTI guidelines, we will publicly disclose any government inquiries regarding our model. We also indicate that users are responsible for the content they generate through the use of CroissantLLM and no redress mechanisms exist for harmful content disclosure.
